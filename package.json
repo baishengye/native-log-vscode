@@ -1,0 +1,99 @@
+{
+  "name": "itc-native-logs",
+  "displayName": "ITC 设备日志 · Android / HarmonyOS",
+  "description": "查看 Android Logcat 与 HarmonyOS HiLog，支持 OpenIM JSON、长行滚动、框选复制和可选的只读 MCP。",
+  "version": "0.2.1",
+  "publisher": "itc-devtools",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "itcNativeLogs.open",
+        "title": "打开设备日志",
+        "category": "ITC"
+      },
+      {
+        "command": "itcNativeLogs.stop",
+        "title": "停止采集设备日志",
+        "category": "ITC"
+      },
+      {
+        "command": "itcNativeLogs.copyMcpConfig",
+        "category": "ITC",
+        "title": "复制日志 MCP 配置"
+      },
+      {
+        "command": "itcNativeLogs.stopMcp",
+        "category": "ITC",
+        "title": "关闭日志 MCP"
+      }
+    ],
+    "viewsContainers": {
+      "panel": [
+        {
+          "id": "itcNativeLogs",
+          "title": "设备日志",
+          "icon": "media/device.svg"
+        }
+      ]
+    },
+    "views": {
+      "itcNativeLogs": [
+        {
+          "id": "itcNativeLogs.stream",
+          "name": "设备日志",
+          "type": "webview",
+          "contextualTitle": "ITC 设备日志"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ITC 设备日志",
+      "properties": {
+        "itcNativeLogs.adbPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "adb 可执行文件的绝对路径。留空时从 PATH 和 SDK 环境变量查找。"
+        },
+        "itcNativeLogs.hdcPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "hdc 可执行文件的绝对路径。留空时从 PATH 和 SDK 环境变量查找。"
+        }
+      }
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "itcNativeLogs.mcp",
+        "label": "ITC 设备日志"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "package": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && vsce package --skip-license --no-dependencies --allow-missing-repository --out dist/itc-native-logs.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}

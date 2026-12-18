@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{csp}}; script-src 'nonce-{{nonce}}';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{style}}">
+  <title>设备日志</title>
+</head>
+<body>
+  <header>
+    <div class="strip">
+      <select aria-label="设备" id="device" disabled><option>正在查找设备…</option></select>
+      <button id="refresh" title="重新扫描 adb 和 hdc" aria-label="刷新设备" class="square">
+        <svg viewBox="0 0 16 16"><path d="M13 6a5.5 5.5 0 1 0 0 5M13 2v4H9"/></svg>
+      </button>
+      <button id="run" class="primary" disabled>开始采集</button>
+      <button id="clear" title="仅清空面板，不清除设备日志">清空</button>
+      <button id="follow" aria-pressed="true" title="滚动到最新日志并自动跟随">跟随</button>
+      <button id="selection" title="拖选日志文字后复制 (Ctrl+C / ⌘C)" disabled>复制选区</button>
+      <button id="mcp" aria-pressed="false" title="仅向 AI 共享当前筛选范围的日志">开启 MCP</button>
+      <button id="config" hidden title="复制当前 MCP 客户端连接配置">复制配置</button>
+      <span id="live"><i></i><span id="state" role="status">扫描中</span></span>
+      <span id="count"></span>
+      <button id="settings" title="设置 adb 与 hdc 路径">设置</button>
+    </div>
+    <div class="strip filters">
+      <input type="search" id="bundle" placeholder="包名" aria-label="包名" title="完整包名，包含子进程。多个用逗号分隔">
+      <button id="oa" title="仅显示当前平台的 OA 应用" aria-pressed="false">OA</button>
+      <input type="search" id="tag" placeholder="Tag" aria-label="Tag" title="包含指定 Tag。多个用逗号分隔">
+      <button id="go" title="筛选 OpenIM 的 GoLog" aria-pressed="false">GoLog</button>
+      <select id="level" aria-label="最低日志等级" title="最低等级，GoLog 优先使用正文中的等级">
+        <option value="V">全部等级</option><option value="D">Debug +</option><option value="I">Info +</option>
+        <option value="W">Warn +</option><option value="E">Error +</option><option value="F">Fatal</option>
+      </select>
+      <input type="search" id="keyword" placeholder="搜索日志内容" aria-label="搜索日志内容">
+      <button id="reset" title="清除全部过滤条件">重置</button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </header>
+  <main>
+    <section id="list">
+      <div id="heading"><div class="columns heading"><span>时间</span><span>级别</span><span>PID</span><span>包名</span><span>Tag</span><span>消息</span></div></div>
+      <div id="scroll" role="listbox" aria-label="原生日志" tabindex="0">
+        <div id="spacer"></div>
+      </div>
+      <div id="empty">正在查找 Android 和 HarmonyOS 设备…</div>
+    </section>
+    <div id="split" role="separator" tabindex="0" aria-label="拖动调整详情宽度" aria-orientation="vertical" hidden></div>
+    <aside id="detail" hidden>
+      <div class="strip modes">
+        <button id="formatted" aria-pressed="true">格式化</button>
+        <button id="raw" aria-pressed="false">原文</button>
+        <button id="wrap" aria-pressed="true" title="切换长行自动换行">换行</button>
+        <button id="copy">复制</button>
+        <button id="close" class="square" title="关闭详情 (Esc)" aria-label="关闭详情">
+          <svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg>
+        </button>
+      </div>
+      <div id="meta"></div>
+      <pre id="body" class="wrap" tabindex="0"></pre>
+    </aside>
+  </main>
+  <script nonce="{{nonce}}" src="{{tools}}"></script>
+  <script nonce="{{nonce}}" src="{{query}}"></script>
+  <script nonce="{{nonce}}" src="{{app}}"></script>
+</body>
+</html>
